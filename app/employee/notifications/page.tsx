@@ -9,8 +9,6 @@ import {
   Volume2, 
   Mail, 
   Bell, 
-  Clock, 
-  AlertCircle,
   Megaphone,
   CheckCheck,
   Trash
@@ -129,14 +127,14 @@ export default function EmployeeNotificationsPage() {
   const getIcon = (type: string) => {
     switch (type) {
       case "leave":
-        return <Check className="size-5 text-zinc-900" />;
+        return "📅";
       case "performance":
-        return <Clock className="size-5 text-zinc-900" />;
+        return "📊";
       case "attendance":
-        return <Clock className="size-5 text-zinc-950" />;
+        return "⏰";
       case "system":
       default:
-        return <AlertCircle className="size-5 text-zinc-900" />;
+        return "⚙️";
     }
   };
 
@@ -236,7 +234,7 @@ export default function EmployeeNotificationsPage() {
                     notif.read ? "border-border" : "border-zinc-950/80 bg-zinc-50/10 shadow-3xs"
                   )}
                 >
-                  <div className="size-10 rounded-full bg-zinc-50 border border-border flex items-center justify-center shrink-0">
+                  <div className="size-10 rounded-full bg-zinc-50 border border-border flex items-center justify-center text-xl shrink-0">
                     {getIcon(notif.type)}
                   </div>
 

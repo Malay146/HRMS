@@ -47,12 +47,12 @@ const BranchConnector = ({ count, activeChildIndex }: BranchConnectorProps) => {
       xmlns="http://www.w3.org/2000/svg"
       className="absolute left-[-1px] top-[-20px] select-none pointer-events-none"
     >
-      <path d={path} stroke="var(--border)" strokeWidth="1" />
+      <path d={path} stroke="var(--border)" strokeWidth="1.5" />
       {activePath && (
         <path
           d={activePath}
           stroke="currentColor"
-          strokeWidth="1"
+          strokeWidth="1.5"
           className="text-text-primary"
         />
       )}

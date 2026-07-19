@@ -2,14 +2,12 @@
 
 import React, { useState } from "react";
 import { 
-  ShieldCheck, 
   ChevronRight, 
   Lock, 
-  Laptop, 
-  Smartphone,
   CheckCircle2
 } from "lucide-react";
 import { cn } from "@/utils/cn";
+import ShieldCheckIcon from "@/components/icons/shield-check";
 
 // Mock Active Sessions
 const initialSessions = [
@@ -25,7 +23,7 @@ export default function EmployeeSettingsPage() {
   };
 
   const sidebarItems = [
-    { id: "security" as const, label: "Security & Passwords", icon: ShieldCheck },
+    { id: "security" as const, label: "Security & Passwords", icon: ShieldCheckIcon },
   ];
 
   return (
@@ -39,10 +37,10 @@ export default function EmployeeSettingsPage() {
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="cursor-pointer px-4 py-2 border border-border rounded-lg bg-surface hover:bg-surface-hover text-sm font-semibold text-zinc-700 shadow-2xs active:scale-98 transition-all">
+          <button className="cursor-pointer px-4 py-2 border border-border rounded-md bg-surface hover:bg-surface-hover text-sm font-semibold text-zinc-700 shadow-2xs active:scale-98 transition-all">
             Cancel
           </button>
-          <button className="cursor-pointer px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-sm font-semibold text-white shadow-2xs active:scale-98 transition-all">
+          <button className="cursor-pointer px-4 py-2 rounded-md bg-zinc-900 hover:bg-zinc-800 text-sm font-semibold text-white shadow-2xs active:scale-98 transition-all">
             Save Changes
           </button>
         </div>
@@ -68,7 +66,7 @@ export default function EmployeeSettingsPage() {
                 )}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className={cn("size-4", isActive ? "text-white" : "text-zinc-400")} />
+                  <Icon className={cn("size-5", isActive ? "text-white" : "text-zinc-400")} />
                   {item.label}
                 </span>
                 <ChevronRight className={cn("size-3.5 opacity-0", isActive && "opacity-100")} />
@@ -117,8 +115,8 @@ export default function EmployeeSettingsPage() {
                   {sessions.map((sess) => (
                     <div key={sess.id} className="flex items-center justify-between border border-border rounded-xl p-4 bg-zinc-50/25">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center shrink-0">
-                          <Laptop className="size-4 text-zinc-500" />
+                        <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center text-lg shrink-0">
+                          {sess.type === "desktop" ? "💻" : "📱"}
                         </div>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-zinc-900 leading-tight">

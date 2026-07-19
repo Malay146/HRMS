@@ -5,7 +5,6 @@ import Image from "next/image";
 import SearchIcon from "@/components/icons/navbar/search";
 import CommandIcon from "@/components/icons/navbar/command";
 import NotificationIcon from "@/components/icons/notification";
-import { Check, User, Clock, AlertCircle } from "lucide-react";
 import { cn } from "@/utils/cn";
 import Link from "next/link";
 
@@ -97,14 +96,14 @@ export default function Navbar() {
   const getIcon = (type: string) => {
     switch (type) {
       case "success":
-        return <Check className="size-4 text-zinc-900" />;
+        return "📅";
       case "info":
-        return <User className="size-4 text-zinc-900" />;
+        return "💼";
       case "warning":
-        return <Clock className="size-4 text-zinc-900" />;
+        return "📊";
       case "system":
       default:
-        return <AlertCircle className="size-4 text-zinc-900" />;
+        return "⚙️";
     }
   };
 
@@ -194,7 +193,7 @@ export default function Navbar() {
                         !notif.read && "bg-zinc-50/20"
                       )}
                     >
-                      <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center shrink-0">
+                      <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center text-lg shrink-0">
                         {getIcon(notif.type)}
                       </div>
                       <div className="flex-1 flex flex-col min-w-0 text-left">

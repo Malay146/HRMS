@@ -13,6 +13,10 @@ import {
   FilterX
 } from "lucide-react";
 import { cn } from "@/utils/cn";
+import TotalEmployeeIcon from "@/components/icons/total-employee";
+import PresentTodayIcon from "@/components/icons/present-today";
+import LeaveTodayIcon from "@/components/icons/leave-today";
+import InactiveIcon from "@/components/icons/inactive";
 
 // Mock Employee Data
 const initialEmployees = [
@@ -253,16 +257,71 @@ export default function EmployeesPage() {
       {/* Statistics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Total Employees", value: totalCount },
-          { label: "Active Employees", value: activeCount },
-          { label: "On Leave", value: onLeaveCount },
-          { label: "Inactive Employees", value: inactiveCount },
-        ].map((stat, idx) => (
-          <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between">
-            <span className="text-sm font-medium text-zinc-500">{stat.label}</span>
-            <span className="text-2xl font-bold text-zinc-950 mt-2">{stat.value}</span>
-          </div>
-        ))}
+          {
+            label: "Total Employees",
+            value: totalCount,
+            icon: TotalEmployeeIcon,
+            bgStart: "#18181B",
+            bgEnd: "#71717A",
+            strokeColor: "39, 39, 42",
+            shadowColor: "rgba(24, 24, 27, 0.15)",
+          },
+          {
+            label: "Active Employees",
+            value: activeCount,
+            icon: PresentTodayIcon,
+            bgStart: "#059669",
+            bgEnd: "#34D399",
+            strokeColor: "4, 120, 87",
+            shadowColor: "rgba(5, 150, 105, 0.15)",
+          },
+          {
+            label: "On Leave",
+            value: onLeaveCount,
+            icon: LeaveTodayIcon,
+            bgStart: "#D97706",
+            bgEnd: "#FBBF24",
+            strokeColor: "180, 83, 9",
+            shadowColor: "rgba(217, 119, 6, 0.15)",
+          },
+          {
+            label: "Inactive Employees",
+            value: inactiveCount,
+            icon: InactiveIcon,
+            bgStart: "#71717A",
+            bgEnd: "#A1A1AA",
+            strokeColor: "63, 63, 70",
+            shadowColor: "rgba(113, 113, 122, 0.15)",
+          },
+        ].map((stat, idx) => {
+          const Icon = stat.icon;
+          return (
+            <div
+              key={idx}
+              className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between min-h-[140px] hover:shadow-sm hover:border-zinc-300 transition-all duration-200"
+            >
+              <div className="flex flex-col gap-4">
+                <div
+                  className="size-12 rounded-lg flex items-center justify-center text-white"
+                  style={{
+                    outline: `1px solid rgba(${stat.strokeColor}, 0.5)`,
+                    outlineOffset: "-1px",
+                    background: `linear-gradient(to top, ${stat.bgStart}, ${stat.bgEnd}) padding-box, linear-gradient(to bottom, rgba(${stat.strokeColor}, 0.5) 0%, rgba(${stat.strokeColor}, 0) 59%) border-box`,
+                    boxShadow: `0 0 0 1px ${stat.shadowColor}`,
+                  }}
+                >
+                  <Icon className="size-[30px]" />
+                </div>
+                <span className="text-2xl font-bold text-zinc-950 leading-none">
+                  {stat.value}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-zinc-500 mt-2">
+                {stat.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
       {/* Filters Section */}

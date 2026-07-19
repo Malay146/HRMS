@@ -24,6 +24,13 @@ import {
   Tooltip 
 } from "recharts";
 import { cn } from "@/utils/cn";
+import { color } from "motion";
+import PresentTodayIcon from "@/components/icons/present-today";
+import LeaveTodayIcon from "@/components/icons/leave-today";
+import LateIcon from "@/components/icons/late";
+import HomeIcon from "@/components/icons/sidebar/home";
+import Late from "@/components/icons/late";
+import RemoteIcon from "@/components/icons/remote";
 
 // Mock Weekly Chart Data
 const weeklyAttendanceData = [
@@ -249,16 +256,74 @@ export default function AttendancePage() {
       {/* Statistics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Present Today", value: "231 / 248" },
-          { label: "Absent Today", value: "11 Employees", color: "text-red-500" },
-          { label: "Late Arrivals", value: "4 Employees", color: "text-amber-500" },
-          { label: "Remote Employees", value: "35 Employees" },
-        ].map((stat, idx) => (
-          <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between">
-            <span className="text-sm font-medium text-zinc-500">{stat.label}</span>
-            <span className={cn("text-2xl font-bold text-zinc-950 mt-2", stat.color)}>{stat.value}</span>
-          </div>
-        ))}
+          {
+            label: "Present Today",
+            value: "231 / 248",
+            color: "text-green-600",
+            icon: PresentTodayIcon,
+            bgStart: "#059669",
+            bgEnd: "#34D399",
+            strokeColor: "4, 120, 87",
+            shadowColor: "rgba(5, 150, 105, 0.15)",
+          },
+          {
+            label: "Absent Today",
+            value: "11 Employees",
+            color: "text-red-500",
+            icon: LeaveTodayIcon,
+            bgStart: "#DC2626",
+            bgEnd: "#F87171",
+            strokeColor: "185, 28, 28",
+            shadowColor: "rgba(220, 38, 38, 0.15)",
+          },
+          {
+            label: "Late Arrivals",
+            value: "4 Employees",
+            color: "text-amber-500",
+            icon: LateIcon,
+            bgStart: "#D97706",
+            bgEnd: "#FBBF24",
+            strokeColor: "180, 83, 9",
+            shadowColor: "rgba(217, 119, 6, 0.15)",
+          },
+          {
+            label: "Remote Employees",
+            value: "35 Employees",
+            icon: RemoteIcon,
+            bgStart: "#2563EB",
+            bgEnd: "#60A5FA",
+            strokeColor: "29, 78, 216",
+            shadowColor: "rgba(37, 99, 235, 0.15)",
+          },
+        ].map((stat, idx) => {
+          const Icon = stat.icon;
+          return (
+            <div
+              key={idx}
+              className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between min-h-[140px] hover:shadow-sm hover:border-zinc-300 transition-all duration-200"
+            >
+              <div className="flex flex-col gap-4">
+                <div
+                  className="size-12 rounded-lg flex items-center justify-center text-white"
+                  style={{
+                    outline: `1px solid rgba(${stat.strokeColor}, 0.5)`,
+                    outlineOffset: "-1px",
+                    background: `linear-gradient(to top, ${stat.bgStart}, ${stat.bgEnd}) padding-box, linear-gradient(to bottom, rgba(${stat.strokeColor}, 0.5) 0%, rgba(${stat.strokeColor}, 0) 59%) border-box`,
+                    boxShadow: `0 0 0 1px ${stat.shadowColor}`,
+                  }}
+                >
+                  <Icon className="size-[30px]" />
+                </div>
+                <span className={cn("text-2xl font-bold text-zinc-950 leading-none", stat.color)}>
+                  {stat.value}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-zinc-500 mt-2">
+                {stat.label}
+              </p>
+            </div>
+          );
+        })}
       </div>
 
       {/* Main Grid: Left (Chart/Logs), Right (Widgets) */}

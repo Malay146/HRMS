@@ -258,9 +258,9 @@ export default function LeaveManagementPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: "Pending Requests", value: `${pendingCount} Requests`, color: "text-amber-600" },
-          { label: "Approved This Month", value: `${approvedCount} Approved` },
-          { label: "Employees On Leave Today", value: `${onLeaveToday} On Leave` },
-          { label: "Average Leave Balance", value: "18 Days" },
+          { label: "Approved This Month", value: `${approvedCount} Approved`, color: "text-emerald-600" },
+          { label: "Employees On Leave Today", value: `${onLeaveToday} On Leave`, color: "text-red-500" },
+          { label: "Average Leave Balance", value: "18 Days", color: "text-blue-600" },
         ].map((stat, idx) => (
           <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between">
             <span className="text-sm font-medium text-zinc-500">{stat.label}</span>

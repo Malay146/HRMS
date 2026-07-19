@@ -2,10 +2,7 @@
 
 import React, { useState } from "react";
 import { 
-  Building, 
-  ShieldCheck, 
   Share2, 
-  CreditCard, 
   ChevronRight, 
   Upload, 
   Plus, 
@@ -13,11 +10,13 @@ import {
   Download, 
   Trash2,
   CheckCircle,
-  ExternalLink,
-  Laptop,
-  Smartphone
+  ExternalLink
 } from "lucide-react";
 import { cn } from "@/utils/cn";
+import BuildingIcon from "@/components/icons/building";
+import ShieldCheckIcon from "@/components/icons/shield-check";
+import CreditCardIcon from "@/components/icons/credit-card";
+import VisaIcon from "@/components/icons/visa";
 
 // Mock Active Sessions
 const initialSessions = [
@@ -54,9 +53,9 @@ export default function SettingsPage() {
   };
 
   const sidebarItems = [
-    { id: "general" as const, label: "General Settings", icon: Building },
-    { id: "security" as const, label: "Security & Access", icon: ShieldCheck },
-    { id: "billing" as const, label: "Billing & Subscription", icon: CreditCard },
+    { id: "general" as const, label: "General Settings", icon: BuildingIcon },
+    { id: "security" as const, label: "Security & Access", icon: ShieldCheckIcon },
+    { id: "billing" as const, label: "Billing & Subscription", icon: CreditCardIcon },
   ];
 
   return (
@@ -92,14 +91,14 @@ export default function SettingsPage() {
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
                 className={cn(
-                  "cursor-pointer flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all border",
+                  "cursor-pointer flex items-center justify-between px-3.5 py-3 rounded-lg text-sm font-semibold transition-all border",
                   isActive 
                     ? "bg-zinc-900 text-white border-zinc-900 shadow-3xs" 
                     : "text-zinc-600 border-transparent hover:bg-zinc-50 hover:text-zinc-950"
                 )}
               >
                 <span className="flex items-center gap-3">
-                  <Icon className={cn("size-4", isActive ? "text-white" : "text-zinc-400")} />
+                  <Icon className={cn("size-5", isActive ? "text-white" : "text-zinc-400")} />
                   {item.label}
                 </span>
                 <ChevronRight className={cn("size-3.5 opacity-0", isActive && "opacity-100")} />
@@ -250,8 +249,8 @@ export default function SettingsPage() {
                   {sessions.map((sess) => (
                     <div key={sess.id} className="flex items-center justify-between border border-border rounded-xl p-4 bg-zinc-50/25">
                       <div className="flex items-center gap-3">
-                        <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center shrink-0">
-                          {sess.type === "desktop" ? <Laptop className="size-4 text-zinc-500" /> : <Smartphone className="size-4 text-zinc-500" />}
+                        <div className="size-9 rounded-full bg-zinc-50 border border-border flex items-center justify-center text-lg shrink-0">
+                          {sess.type === "desktop" ? "💻" : "📱"}
                         </div>
                         <div className="flex flex-col">
                           <span className="text-xs font-bold text-zinc-900 leading-tight">
@@ -303,8 +302,12 @@ export default function SettingsPage() {
                 {paymentCards.map((card) => (
                   <div key={card.id} className="flex items-center justify-between border border-border rounded-xl p-4 bg-surface select-none">
                     <div className="flex items-center gap-3">
-                      <div className="size-9 rounded-lg bg-zinc-50 border border-border flex items-center justify-center font-bold text-[10px] text-zinc-800 shrink-0">
-                        {card.brand}
+                       <div className="size-10 flex items-center justify-center shrink-0 overflow-hidden">
+                        {card.brand.toLowerCase() === "visa" ? (
+                          <VisaIcon className="w-full h-full" />
+                        ) : (
+                          <span className="font-bold text-[10px] text-zinc-800">{card.brand}</span>
+                        )}
                       </div>
                       <div className="flex flex-col">
                         <span className="text-xs font-bold text-zinc-900 leading-tight">

@@ -9,9 +9,6 @@ import {
   Volume2, 
   Mail, 
   Bell, 
-  Clock, 
-  User, 
-  AlertCircle,
   Megaphone,
   CheckCheck,
   Trash
@@ -148,16 +145,16 @@ export default function NotificationsPage() {
   const getIcon = (type: string) => {
     switch (type) {
       case "leave":
-        return <Check className="size-5 text-zinc-900" />;
+        return "📅";
       case "recruitment":
-        return <User className="size-5 text-zinc-900" />;
+        return "💼";
       case "performance":
-        return <Clock className="size-5 text-zinc-900" />;
+        return "📊";
       case "attendance":
-        return <Clock className="size-5 text-zinc-950" />;
+        return "⏰";
       case "system":
       default:
-        return <AlertCircle className="size-5 text-zinc-900" />;
+        return "⚙️";
     }
   };
 
@@ -264,7 +261,7 @@ export default function NotificationsPage() {
                   )}
                 >
                   {/* Category icon */}
-                  <div className="size-10 rounded-full bg-zinc-50 border border-border flex items-center justify-center shrink-0">
+                  <div className="size-10 rounded-full bg-zinc-50 border border-border flex items-center justify-center text-xl shrink-0">
                     {getIcon(notif.type)}
                   </div>
 

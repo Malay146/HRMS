@@ -14,11 +14,11 @@ import {
   Cell,
   Tooltip,
 } from "recharts";
-import TotalEmployeeIcon from "@/components/icons/dashboard/total-employee";
-import PresentTodayIcon from "@/components/icons/dashboard/present-today";
-import LeaveTodayIcon from "@/components/icons/dashboard/leave-today";
-import OpenPositionIcon from "@/components/icons/dashboard/open-position";
-import PendingApprovalIcon from "@/components/icons/dashboard/pending-approval";
+import TotalEmployeeIcon from "@/components/icons/total-employee";
+import PresentTodayIcon from "@/components/icons/present-today";
+import LeaveTodayIcon from "@/components/icons/leave-today";
+import OpenPositionIcon from "@/components/icons/open-position";
+import PendingApprovalIcon from "@/components/icons/pending-approval";
 import { cn } from "@/utils/cn";
 
 const cards = [
