@@ -165,7 +165,7 @@ const Dashboard = () => {
         <div className="flex flex-col">
           <h3 className="text-h3 font-semibold text-zinc-500">
             Good Morning,
-            <span className="text-black"> William 👋</span>
+            <span className="text-black dark:text-white"> William 👋</span>
           </h3>
           <p className="text-body-lg text-zinc-500 font-medium">
             Here what’s happening to your organisation today

@@ -24,6 +24,8 @@ import {
   Tooltip 
 } from "recharts";
 import { cn } from "@/utils/cn";
+import CustomCalendarIcon from "@/components/icons/calendar";
+import ShiftClockIcon from "@/components/icons/late";
 
 // Mock Weekly Hours Chart
 const weeklyHoursData = [
@@ -131,9 +133,10 @@ export default function EmployeeDashboard() {
           {/* Active Shift Clock */}
           <div className="border border-border rounded-2xl p-5 bg-surface flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-left">
-              <div className="size-12 rounded-xl bg-zinc-100 flex items-center justify-center border border-zinc-200">
-                <Clock className="size-6 text-zinc-700" />
-              </div>
+              <ShiftClockIcon className="size-13 text-zinc-600 shrink-0 mr-2" />
+              {/* <div className="size-12 rounded-xl bg-zinc-100 flex items-center justify-center border border-zinc-200 shrink-0">
+                <ShiftClockIcon className="size-6 text-zinc-700" />
+              </div> */}
               <div className="flex flex-col">
                 <span className="text-sm font-bold text-zinc-900 uppercase tracking-wider">Shift Clock</span>
                 <span className="text-xl font-bold text-zinc-950 mt-1">
@@ -164,11 +167,28 @@ export default function EmployeeDashboard() {
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={weeklyHoursData} margin={{ top: 10, right: 0, left: -25, bottom: 0 }}>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--divider)" />
-                    <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "var(--text-secondary)", fontSize: 11 }} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--text-disabled)", fontSize: 11 }} domain={[0, 10]} ticks={[0, 2, 4, 6, 8, 10]} />
+                    <defs>
+                      <linearGradient id="hoursGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#E4E4E7" />
+                        <stop offset="100%" stopColor="#18181B" />
+                      </linearGradient>
+                      <linearGradient id="hoursBarStrokeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#18181B" stopOpacity={0.4} />
+                        <stop offset="100%" stopColor="#18181B" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#F4F4F5" />
+                    <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "#A1A1AA", fontSize: 11, fontWeight: 600 }} />
+                    <YAxis tickLine={false} axisLine={false} tick={{ fill: "#A1A1AA", fontSize: 11, fontWeight: 600 }} domain={[0, 10]} ticks={[0, 2, 4, 6, 8, 10]} />
                     <Tooltip wrapperStyle={{ zIndex: 50 }} />
-                    <Bar dataKey="hours" fill="#18181B" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                    <Bar 
+                      dataKey="hours" 
+                      fill="url(#hoursGrad)" 
+                      stroke="url(#hoursBarStrokeGrad)"
+                      strokeWidth={1}
+                      radius={[4, 4, 0, 0]} 
+                      maxBarSize={40} 
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -247,14 +267,14 @@ export default function EmployeeDashboard() {
                 href="/employee/leave"
                 className="flex flex-col items-center justify-center p-4 border border-border rounded-xl bg-surface hover:border-zinc-300 text-zinc-700 hover:text-zinc-950 transition-all text-center gap-2 cursor-pointer shadow-3xs"
               >
-                <CalendarIcon className="size-5 text-zinc-400" />
+                <CustomCalendarIcon className="size-6 text-zinc-500" />
                 Request Leave
               </Link>
               <Link 
                 href="/employee/attendance"
                 className="flex flex-col items-center justify-center p-4 border border-border rounded-xl bg-surface hover:border-zinc-300 text-zinc-700 hover:text-zinc-950 transition-all text-center gap-2 cursor-pointer shadow-3xs"
               >
-                <Clock className="size-5 text-zinc-400" />
+                <ShiftClockIcon className="size-6 text-zinc-500" />
                 Shift Adjustment
               </Link>
             </div>

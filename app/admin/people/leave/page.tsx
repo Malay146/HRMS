@@ -1,28 +1,28 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { 
-  Search, 
-  ChevronDown, 
-  Download, 
-  Plus, 
-  MoreHorizontal, 
-  Calendar as CalendarIcon, 
-  Check, 
-  X, 
-  TrendingUp, 
-  Activity as ActivityIcon, 
+import {
+  Search,
+  ChevronDown,
+  Download,
+  Plus,
+  MoreHorizontal,
+  Calendar as CalendarIcon,
+  Check,
+  X,
+  TrendingUp,
+  Activity as ActivityIcon,
   UserMinus,
-  FilterX
+  FilterX,
 } from "lucide-react";
-import { 
-  ResponsiveContainer, 
-  AreaChart, 
-  Area, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip 
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
 } from "recharts";
 import { cn } from "@/utils/cn";
 
@@ -115,9 +115,24 @@ const initialLeaveRequests = [
 
 // Mock Leave Balances
 const leaveBalances = [
-  { type: "Annual Leave", balance: "15 / 20 Days", percent: 75, color: "bg-zinc-950" },
-  { type: "Sick Leave", balance: "8 / 10 Days", percent: 80, color: "bg-zinc-600" },
-  { type: "Casual Leave", balance: "6 / 12 Days", percent: 50, color: "bg-zinc-400" },
+  {
+    type: "Annual Leave",
+    balance: "15 / 20 Days",
+    percent: 75,
+    color: "bg-zinc-950",
+  },
+  {
+    type: "Sick Leave",
+    balance: "8 / 10 Days",
+    percent: 80,
+    color: "bg-zinc-600",
+  },
+  {
+    type: "Casual Leave",
+    balance: "6 / 12 Days",
+    percent: 50,
+    color: "bg-zinc-400",
+  },
 ];
 
 // Mock Active Leave Avatars
@@ -129,9 +144,21 @@ const activeLeavesToday = [
 
 // Mock Recent activity feed
 const recentLeaveActivities = [
-  { desc: "Sarah Mills - Sick Leave request approved", user: "Bruce Banner", time: "10 min ago" },
-  { desc: "John Cena submitted Annual Leave request", user: "John Cena", time: "2 hrs ago" },
-  { desc: "Emma Watson - Sick Leave request rejected", user: "Bruce Banner", time: "1 day ago" },
+  {
+    desc: "Sarah Mills - Sick Leave request approved",
+    user: "Bruce Banner",
+    time: "10 min ago",
+  },
+  {
+    desc: "John Cena submitted Annual Leave request",
+    user: "John Cena",
+    time: "2 hrs ago",
+  },
+  {
+    desc: "Emma Watson - Sick Leave request rejected",
+    user: "Bruce Banner",
+    time: "1 day ago",
+  },
 ];
 
 // Custom Tooltip component for Recharts
@@ -141,7 +168,8 @@ const ChartTooltip = ({ active, payload, label }: any) => {
       <div className="bg-surface border border-border px-3 py-1.5 rounded-lg shadow-md text-xs font-semibold">
         <p className="text-zinc-900 font-bold">{label}</p>
         <p className="text-zinc-600 mt-0.5">
-          Requests: <span className="text-zinc-950 font-bold">{payload[0].value}</span>
+          Requests:{" "}
+          <span className="text-zinc-950 font-bold">{payload[0].value}</span>
         </p>
       </div>
     );
@@ -155,16 +183,19 @@ export default function LeaveManagementPage() {
   const [selectedDept, setSelectedDept] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
-  
+
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-  
+
   const dropdownRef = useRef<HTMLTableCellElement>(null);
 
   useEffect(() => {
     setMounted(true);
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setActiveMenuId(null);
       }
     }
@@ -174,14 +205,17 @@ export default function LeaveManagementPage() {
 
   // Filter Logic
   const filteredRequests = initialLeaveRequests.filter((req) => {
-    const matchesSearch = 
+    const matchesSearch =
       req.name.toLowerCase().includes(search.toLowerCase()) ||
       req.email.toLowerCase().includes(search.toLowerCase()) ||
       req.id.toLowerCase().includes(search.toLowerCase());
-    
-    const matchesDept = selectedDept === "All" || req.department === selectedDept;
-    const matchesType = selectedType === "All" || req.leaveType === selectedType;
-    const matchesStatus = selectedStatus === "All" || req.status === selectedStatus;
+
+    const matchesDept =
+      selectedDept === "All" || req.department === selectedDept;
+    const matchesType =
+      selectedType === "All" || req.leaveType === selectedType;
+    const matchesStatus =
+      selectedStatus === "All" || req.status === selectedStatus;
 
     return matchesSearch && matchesDept && matchesType && matchesStatus;
   });
@@ -196,8 +230,8 @@ export default function LeaveManagementPage() {
   };
 
   const handleSelectRow = (id: string) => {
-    setSelectedIds((prev) => 
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -223,13 +257,24 @@ export default function LeaveManagementPage() {
     }
   };
 
-  const departments = ["All", "Engineering", "HR", "Sales", "Marketing", "Finance"];
+  const departments = [
+    "All",
+    "Engineering",
+    "HR",
+    "Sales",
+    "Marketing",
+    "Finance",
+  ];
   const leaveTypes = ["All", "Annual Leave", "Sick Leave", "Casual Leave"];
   const statuses = ["All", "Approved", "Pending", "Rejected"];
 
   // Stats calculation
-  const pendingCount = initialLeaveRequests.filter((r) => r.status === "Pending").length;
-  const approvedCount = initialLeaveRequests.filter((r) => r.status === "Approved").length;
+  const pendingCount = initialLeaveRequests.filter(
+    (r) => r.status === "Pending",
+  ).length;
+  const approvedCount = initialLeaveRequests.filter(
+    (r) => r.status === "Approved",
+  ).length;
   const onLeaveToday = activeLeavesToday.length;
 
   return (
@@ -257,44 +302,114 @@ export default function LeaveManagementPage() {
       {/* Statistics Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: "Pending Requests", value: `${pendingCount} Requests`, color: "text-amber-600" },
-          { label: "Approved This Month", value: `${approvedCount} Approved`, color: "text-emerald-600" },
-          { label: "Employees On Leave Today", value: `${onLeaveToday} On Leave`, color: "text-red-500" },
-          { label: "Average Leave Balance", value: "18 Days", color: "text-blue-600" },
+          {
+            label: "Pending Requests",
+            value: `${pendingCount} Requests`,
+            color: "text-amber-600",
+          },
+          {
+            label: "Approved This Month",
+            value: `${approvedCount} Approved`,
+            color: "text-emerald-600",
+          },
+          {
+            label: "Employees On Leave Today",
+            value: `${onLeaveToday} On Leave`,
+            color: "text-red-500",
+          },
+          {
+            label: "Average Leave Balance",
+            value: "18 Days",
+            color: "text-blue-600",
+          },
         ].map((stat, idx) => (
-          <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between">
-            <span className="text-sm font-medium text-zinc-500">{stat.label}</span>
-            <span className={cn("text-2xl font-bold text-zinc-950 mt-2", stat.color)}>{stat.value}</span>
+          <div
+            key={idx}
+            className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between"
+          >
+            <span className="text-sm font-medium text-zinc-500">
+              {stat.label}
+            </span>
+            <span
+              className={cn(
+                "text-2xl font-bold text-zinc-950 mt-2",
+                stat.color,
+              )}
+            >
+              {stat.value}
+            </span>
           </div>
         ))}
       </div>
 
       {/* Main Content Layout: Left (Chart / Table), Right (Widgets) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
         {/* Left Column */}
         <div className="lg:col-span-9 flex flex-col gap-6">
-          
           {/* Monthly Leave Requests Chart */}
           <div className="border border-border rounded-xl p-5 bg-surface flex flex-col">
-            <h2 className="text-base font-bold text-zinc-950 mb-4">Monthly Leave Requests Trend</h2>
+            <h2 className="text-base font-bold text-zinc-950 mb-4">
+              Monthly Leave Requests Trend
+            </h2>
             <div className="h-[200px] w-full flex items-center justify-center">
               {!mounted ? (
                 <div className="h-[200px] w-full bg-zinc-50 rounded-xl animate-pulse" />
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={monthlyLeaveData} margin={{ top: 10, right: 0, left: -25, bottom: 0 }}>
+                  <AreaChart
+                    data={monthlyLeaveData}
+                    margin={{ top: 10, right: 0, left: -25, bottom: 0 }}
+                  >
                     <defs>
-                      <linearGradient id="leaveAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#E4E4E7" stopOpacity={0.6} />
-                        <stop offset="100%" stopColor="#E4E4E7" stopOpacity={0} />
+                      <linearGradient
+                        id="leaveAreaGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop
+                          offset="0%"
+                          stopColor="#E4E4E7"
+                          stopOpacity={0.6}
+                        />
+                        <stop
+                          offset="100%"
+                          stopColor="#E4E4E7"
+                          stopOpacity={0}
+                        />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--divider)" />
-                    <XAxis dataKey="month" tickLine={false} axisLine={false} tick={{ fill: "var(--text-secondary)", fontSize: 11 }} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--text-disabled)", fontSize: 11 }} domain={[0, 30]} ticks={[0, 10, 20, 30]} />
-                    <Tooltip content={<ChartTooltip />} wrapperStyle={{ zIndex: 50 }} />
-                    <Area type="monotone" dataKey="requests" stroke="#18181B" strokeWidth={2} fillOpacity={1} fill="url(#leaveAreaGrad)" />
+                    <CartesianGrid
+                      vertical={false}
+                      strokeDasharray="3 3"
+                      stroke="var(--divider)"
+                    />
+                    <XAxis
+                      dataKey="month"
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
+                    />
+                    <YAxis
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fill: "var(--text-disabled)", fontSize: 11 }}
+                      domain={[0, 30]}
+                      ticks={[0, 10, 20, 30]}
+                    />
+                    <Tooltip
+                      content={<ChartTooltip />}
+                      wrapperStyle={{ zIndex: 50 }}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="requests"
+                      stroke="#18181B"
+                      strokeWidth={2}
+                      fillOpacity={1}
+                      fill="url(#leaveAreaGrad)"
+                    />
                   </AreaChart>
                 </ResponsiveContainer>
               )}
@@ -368,8 +483,11 @@ export default function LeaveManagementPage() {
                   </select>
                   <ChevronDown className="absolute right-3 top-3 size-4 text-zinc-400 pointer-events-none" />
                 </div>
-                {(search || selectedDept !== "All" || selectedType !== "All" || selectedStatus !== "All") && (
-                  <button 
+                {(search ||
+                  selectedDept !== "All" ||
+                  selectedType !== "All" ||
+                  selectedStatus !== "All") && (
+                  <button
                     onClick={handleClearFilters}
                     className="cursor-pointer h-10 px-3 border border-dashed border-zinc-200 text-zinc-500 hover:text-zinc-800 hover:border-zinc-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all bg-zinc-50/50"
                   >
@@ -389,7 +507,10 @@ export default function LeaveManagementPage() {
                       <th className="py-3.5 px-4 w-12 text-center">
                         <input
                           type="checkbox"
-                          checked={filteredRequests.length > 0 && selectedIds.length === filteredRequests.length}
+                          checked={
+                            filteredRequests.length > 0 &&
+                            selectedIds.length === filteredRequests.length
+                          }
                           onChange={handleSelectAll}
                           className="size-4 border-zinc-300 rounded text-zinc-950 focus:ring-zinc-950/20 cursor-pointer"
                         />
@@ -407,13 +528,19 @@ export default function LeaveManagementPage() {
                   <tbody className="divide-y divide-border text-zinc-700 font-medium">
                     {filteredRequests.length === 0 ? (
                       <tr>
-                        <td colSpan={9} className="py-10 text-center text-zinc-400">
+                        <td
+                          colSpan={9}
+                          className="py-10 text-center text-zinc-400"
+                        >
                           No requests found matching filters.
                         </td>
                       </tr>
                     ) : (
                       filteredRequests.map((req) => (
-                        <tr key={req.id} className="hover:bg-zinc-50/40 transition-colors">
+                        <tr
+                          key={req.id}
+                          className="hover:bg-zinc-50/40 transition-colors"
+                        >
                           <td className="py-3.5 px-4 text-center">
                             <input
                               type="checkbox"
@@ -428,24 +555,50 @@ export default function LeaveManagementPage() {
                                 {req.avatar}
                               </div>
                               <div className="flex flex-col min-w-0">
-                                <span className="font-semibold text-zinc-950 leading-tight truncate">{req.name}</span>
-                                <span className="text-[10px] text-zinc-400 truncate mt-0.5">{req.email}</span>
+                                <span className="font-semibold text-zinc-950 leading-tight truncate">
+                                  {req.name}
+                                </span>
+                                <span className="text-[10px] text-zinc-400 truncate mt-0.5">
+                                  {req.email}
+                                </span>
                               </div>
                             </div>
                           </td>
-                          <td className="py-3.5 px-6 text-zinc-500">{req.department}</td>
-                          <td className="py-3.5 px-6 text-zinc-950">{req.leaveType}</td>
-                          <td className="py-3.5 px-6 text-zinc-500 font-semibold">{req.duration}</td>
-                          <td className="py-3.5 px-6 text-zinc-400">{req.from}</td>
-                          <td className="py-3.5 px-6 text-zinc-400">{req.to}</td>
+                          <td className="py-3.5 px-6 text-zinc-500">
+                            {req.department}
+                          </td>
+                          <td className="py-3.5 px-6 text-zinc-950">
+                            {req.leaveType}
+                          </td>
+                          <td className="py-3.5 px-6 text-zinc-500 font-semibold">
+                            {req.duration}
+                          </td>
+                          <td className="py-3.5 px-6 text-zinc-400">
+                            {req.from}
+                          </td>
+                          <td className="py-3.5 px-6 text-zinc-400">
+                            {req.to}
+                          </td>
                           <td className="py-3.5 px-6">
-                            <span className={cn("whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold", getStatusBadgeClass(req.status))}>
+                            <span
+                              className={cn(
+                                "whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold",
+                                getStatusBadgeClass(req.status),
+                              )}
+                            >
                               {req.status}
                             </span>
                           </td>
-                          <td className="py-3.5 px-6 text-right relative" ref={activeMenuId === req.id ? dropdownRef : null}>
-                            <button 
-                              onClick={() => setActiveMenuId(activeMenuId === req.id ? null : req.id)}
+                          <td
+                            className="py-3.5 px-6 text-right relative"
+                            ref={activeMenuId === req.id ? dropdownRef : null}
+                          >
+                            <button
+                              onClick={() =>
+                                setActiveMenuId(
+                                  activeMenuId === req.id ? null : req.id,
+                                )
+                              }
                               className="cursor-pointer p-1.5 rounded-lg border border-transparent hover:border-zinc-200 hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 transition-colors"
                             >
                               <MoreHorizontal className="size-4" />
@@ -485,7 +638,6 @@ export default function LeaveManagementPage() {
 
         {/* Right Column (Widgets) */}
         <div className="lg:col-span-3 flex flex-col gap-6">
-          
           {/* Leave Balance Tracking */}
           <div className="border border-border rounded-xl p-5 bg-surface flex flex-col gap-4">
             <h3 className="text-sm font-bold text-zinc-950 flex items-center gap-2">
@@ -500,7 +652,10 @@ export default function LeaveManagementPage() {
                     <span className="text-zinc-500">{bal.balance}</span>
                   </div>
                   <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
-                    <div className={cn("h-full rounded-full", bal.color)} style={{ width: `${bal.percent}%` }} />
+                    <div
+                      className={cn("h-full rounded-full", bal.color)}
+                      style={{ width: `${bal.percent}%` }}
+                    />
                   </div>
                 </div>
               ))}
@@ -517,10 +672,17 @@ export default function LeaveManagementPage() {
               {initialLeaveRequests
                 .filter((r) => r.status === "Pending")
                 .map((req) => (
-                  <div key={req.id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0 gap-2">
+                  <div
+                    key={req.id}
+                    className="flex items-center justify-between py-3 first:pt-0 last:pb-0 gap-2"
+                  >
                     <div className="flex flex-col min-w-0">
-                      <span className="text-xs font-bold text-zinc-900 leading-tight truncate">{req.name}</span>
-                      <span className="text-[10px] text-zinc-400 truncate mt-0.5">{req.leaveType} &bull; {req.duration}</span>
+                      <span className="text-xs font-bold text-zinc-900 leading-tight truncate">
+                        {req.name}
+                      </span>
+                      <span className="text-[10px] text-zinc-400 truncate mt-0.5">
+                        {req.leaveType} &bull; {req.duration}
+                      </span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button className="p-1 rounded-md border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors shadow-3xs cursor-pointer">
@@ -567,19 +729,21 @@ export default function LeaveManagementPage() {
             </h3>
             <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold">
               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-                <span key={day} className="text-zinc-400 py-1 font-semibold">{day}</span>
+                <span key={day} className="text-zinc-400 py-1 font-semibold">
+                  {day}
+                </span>
               ))}
               {Array.from({ length: 31 }, (_, i) => {
                 const day = i + 1;
                 const isOnLeave = day === 14 || day === 15 || day === 20;
                 return (
-                  <span 
-                    key={day} 
+                  <span
+                    key={day}
                     className={cn(
                       "py-1.5 rounded-lg flex items-center justify-center font-bold transition-all text-xs",
-                      isOnLeave 
-                        ? "bg-zinc-100 text-zinc-900 border border-zinc-200" 
-                        : "text-zinc-700 hover:bg-zinc-50"
+                      isOnLeave
+                        ? "bg-zinc-100 text-zinc-900 border border-zinc-200"
+                        : "text-zinc-700 hover:bg-zinc-50",
                     )}
                   >
                     {day}
@@ -600,18 +764,16 @@ export default function LeaveManagementPage() {
                 <div key={idx} className="flex items-start gap-2.5 text-xs">
                   <div className="size-2 bg-zinc-300 rounded-full mt-1.5 shrink-0" />
                   <div className="flex flex-col min-w-0">
-                    <p className="text-zinc-800 leading-tight">
-                      {act.desc}
-                    </p>
-                    <span className="text-[10px] text-zinc-400 font-semibold mt-0.5">{act.time} &bull; by {act.user}</span>
+                    <p className="text-zinc-800 leading-tight">{act.desc}</p>
+                    <span className="text-[10px] text-zinc-400 font-semibold mt-0.5">
+                      {act.time} &bull; by {act.user}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
   );

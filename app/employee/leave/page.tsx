@@ -1,13 +1,41 @@
 "use client";
 
 import React, { useState } from "react";
-import { Calendar as CalendarIcon, FileSpreadsheet, Plus, CheckCircle, Clock, XCircle } from "lucide-react";
+import {
+  Calendar as CalendarIcon,
+  FileSpreadsheet,
+  Plus,
+  CheckCircle,
+  Clock,
+  XCircle,
+} from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const initialMyRequests = [
-  { id: "L-001", type: "Sick Leave", duration: "2 Days", dates: "12 Jul - 14 Jul 2026", reason: "Medical checkup", status: "Approved" },
-  { id: "L-002", type: "Annual Leave", duration: "5 Days", dates: "10 Aug - 15 Aug 2026", reason: "Family vacation", status: "Pending" },
-  { id: "L-003", type: "Casual Leave", duration: "1 Day", dates: "18 Jun - 18 Jun 2026", reason: "Urgent personal work", status: "Rejected" },
+  {
+    id: "L-001",
+    type: "Sick Leave",
+    duration: "2 Days",
+    dates: "12 Jul - 14 Jul 2026",
+    reason: "Medical checkup",
+    status: "Approved",
+  },
+  {
+    id: "L-002",
+    type: "Annual Leave",
+    duration: "5 Days",
+    dates: "10 Aug - 15 Aug 2026",
+    reason: "Family vacation",
+    status: "Pending",
+  },
+  {
+    id: "L-003",
+    type: "Casual Leave",
+    duration: "1 Day",
+    dates: "18 Jun - 18 Jun 2026",
+    reason: "Urgent personal work",
+    status: "Rejected",
+  },
 ];
 
 export default function EmployeeLeavePage() {
@@ -26,9 +54,9 @@ export default function EmployeeLeavePage() {
       duration: "5 Days", // Static for mock calculations
       dates: "10 Aug - 15 Aug 2026",
       reason: reason.trim(),
-      status: "Pending"
+      status: "Pending",
     };
-    setRequests(prev => [newReq, ...prev]);
+    setRequests((prev) => [newReq, ...prev]);
     setReason("");
   };
 
@@ -50,24 +78,51 @@ export default function EmployeeLeavePage() {
       <div className="flex justify-between items-start">
         <div className="flex flex-col text-left">
           <h1 className="text-h1 font-medium">My Leave Requests</h1>
-          <p className="text-body-lg text-zinc-500 font-medium">Request leaves, track approvals, and view your remaining balances.</p>
+          <p className="text-body-lg text-zinc-500 font-medium">
+            Request leaves, track approvals, and view your remaining balances.
+          </p>
         </div>
       </div>
 
       {/* Leave Balance Trackers */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left select-none">
         {[
-          { label: "Annual Leave", value: "15 / 20 Days", percent: 75, color: "bg-zinc-950" },
-          { label: "Sick Leave", value: "8 / 10 Days", percent: 80, color: "bg-zinc-600" },
-          { label: "Casual Leave", value: "6 / 12 Days", percent: 50, color: "bg-zinc-400" },
+          {
+            label: "Annual Leave",
+            value: "15 / 20 Days",
+            percent: 75,
+            color: "bg-zinc-950",
+          },
+          {
+            label: "Sick Leave",
+            value: "8 / 10 Days",
+            percent: 80,
+            color: "bg-zinc-600",
+          },
+          {
+            label: "Casual Leave",
+            value: "6 / 12 Days",
+            percent: 50,
+            color: "bg-zinc-400",
+          },
         ].map((bal, idx) => (
-          <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between gap-3">
+          <div
+            key={idx}
+            className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between gap-3"
+          >
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-zinc-500">{bal.label}</span>
-              <span className="text-sm font-bold text-zinc-900">{bal.value}</span>
+              <span className="text-sm font-medium text-zinc-500">
+                {bal.label}
+              </span>
+              <span className="text-sm font-bold text-zinc-900">
+                {bal.value}
+              </span>
             </div>
             <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
-              <div className={cn("h-full rounded-full", bal.color)} style={{ width: `${bal.percent}%` }} />
+              <div
+                className={cn("h-full rounded-full", bal.color)}
+                style={{ width: `${bal.percent}%` }}
+              />
             </div>
           </div>
         ))}
@@ -75,14 +130,17 @@ export default function EmployeeLeavePage() {
 
       {/* Main split grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
         {/* Left Column: Request Form */}
         <div className="lg:col-span-4 border border-border rounded-xl p-5 bg-surface flex flex-col gap-4 text-left">
-          <h2 className="text-base font-bold text-zinc-950">New Leave Request</h2>
+          <h2 className="text-base font-bold text-zinc-950">
+            New Leave Request
+          </h2>
           <form onSubmit={handleRequestSubmit} className="flex flex-col gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">Leave Type</label>
-              <select 
+              <label className="text-xs font-semibold text-zinc-700">
+                Leave Type
+              </label>
+              <select
                 value={leaveType}
                 onChange={(e) => setLeaveType(e.target.value)}
                 className="h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong font-medium cursor-pointer"
@@ -93,34 +151,40 @@ export default function EmployeeLeavePage() {
               </select>
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">From Date</label>
-              <input 
-                type="date" 
-                value={from} 
+              <label className="text-xs font-semibold text-zinc-700">
+                From Date
+              </label>
+              <input
+                type="date"
+                value={from}
                 onChange={(e) => setFrom(e.target.value)}
-                className="h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong cursor-pointer" 
+                className="h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong cursor-pointer"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">To Date</label>
-              <input 
-                type="date" 
-                value={to} 
+              <label className="text-xs font-semibold text-zinc-700">
+                To Date
+              </label>
+              <input
+                type="date"
+                value={to}
                 onChange={(e) => setTo(e.target.value)}
-                className="h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong cursor-pointer" 
+                className="h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong cursor-pointer"
               />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-zinc-700">Reason</label>
-              <textarea 
+              <label className="text-xs font-semibold text-zinc-700">
+                Reason
+              </label>
+              <textarea
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Brief reason for leave..."
                 className="h-20 p-3 border border-border rounded-lg text-sm text-zinc-900 bg-surface focus:outline-none focus:border-border-strong font-medium resize-none"
               />
             </div>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="cursor-pointer h-10 w-full mt-2 bg-zinc-900 text-white rounded-lg text-xs font-bold hover:bg-zinc-800 flex items-center justify-center shrink-0 active:scale-98 transition-all"
             >
               Submit Request
@@ -130,7 +194,9 @@ export default function EmployeeLeavePage() {
 
         {/* Right Column: Request Logs */}
         <div className="lg:col-span-8 flex flex-col gap-4 text-left">
-          <h2 className="text-base font-bold text-zinc-950">My Request History</h2>
+          <h2 className="text-base font-bold text-zinc-950">
+            My Request History
+          </h2>
           <div className="border border-border rounded-xl bg-surface overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
@@ -145,13 +211,27 @@ export default function EmployeeLeavePage() {
                 </thead>
                 <tbody className="divide-y divide-border text-zinc-700 font-semibold">
                   {requests.map((req) => (
-                    <tr key={req.id} className="hover:bg-zinc-50/30 transition-colors">
-                      <td className="py-3.5 px-4 font-bold text-zinc-950">{req.type}</td>
-                      <td className="py-3.5 px-4 text-zinc-500">{req.duration}</td>
+                    <tr
+                      key={req.id}
+                      className="hover:bg-zinc-50/30 transition-colors"
+                    >
+                      <td className="py-3.5 px-4 font-bold text-zinc-950">
+                        {req.type}
+                      </td>
+                      <td className="py-3.5 px-4 text-zinc-500">
+                        {req.duration}
+                      </td>
                       <td className="py-3.5 px-4 text-zinc-450">{req.dates}</td>
-                      <td className="py-3.5 px-4 text-zinc-550 truncate max-w-[120px]">{req.reason}</td>
+                      <td className="py-3.5 px-4 text-zinc-550 truncate max-w-[120px]">
+                        {req.reason}
+                      </td>
                       <td className="py-3.5 px-4">
-                        <span className={cn("whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold", getStatusBadge(req.status))}>
+                        <span
+                          className={cn(
+                            "whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold",
+                            getStatusBadge(req.status),
+                          )}
+                        >
                           {req.status}
                         </span>
                       </td>
@@ -162,7 +242,6 @@ export default function EmployeeLeavePage() {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

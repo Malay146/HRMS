@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/utils/cn";
@@ -12,7 +12,11 @@ import AiIcon from "@/components/icons/sidebar/ai";
 import NotificationIcon from "@/components/icons/notification";
 import SettingsIcon from "@/components/icons/settings";
 import DarkIcon from "@/components/icons/dark";
+import LightIcon from "@/components/icons/light";
 import LogoutIcon from "@/components/icons/logout";
+import MyProfileIcon from "@/components/icons/my-profile";
+import BookIcon from "@/components/icons/book";
+import PenIcon from "@/components/icons/pen";
 
 import CollapsibleIcon from "@/components/icons/sidebar/collapsible";
 
@@ -47,7 +51,7 @@ const BranchConnector = ({ count, activeChildIndex }: BranchConnectorProps) => {
       xmlns="http://www.w3.org/2000/svg"
       className="absolute left-[-1px] top-[-20px] select-none pointer-events-none"
     >
-      <path d={path} stroke="var(--border)" strokeWidth="1.5" />
+      <path d={path} stroke="currentColor" className="text-zinc-200 dark:text-zinc-700" strokeWidth="1.5" />
       {activePath && (
         <path
           d={activePath}
@@ -130,17 +134,17 @@ const employeeNavItems: SidebarItemType[] = [
   },
   {
     label: "My Profile",
-    icon: PeopleIcon,
+    icon: MyProfileIcon,
     href: "/employee/profile",
   },
   {
     label: "My Attendance",
-    icon: HRIcon,
+    icon: BookIcon,
     href: "/employee/attendance",
   },
   {
     label: "My Leave",
-    icon: NotificationIcon,
+    icon: PenIcon,
     href: "/employee/leave",
   },
   {
@@ -166,7 +170,25 @@ export default function Sidebar() {
   const items = isAdmin ? adminNavItems : employeeNavItems;
 
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("theme");
+      if (saved) return saved === "dark";
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    const root = window.document.documentElement;
+    if (isDarkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [isDarkMode]);
   const [expandedSections, setExpandedSections] = useState<
     Record<string, boolean>
   >({
@@ -185,7 +207,7 @@ export default function Sidebar() {
   return (
     <aside
       className={cn(
-        "flex flex-col h-screen bg-surface border-r border-border transition-all duration-300 ease-in-out select-none",
+        "flex flex-col h-screen bg-sidebar border-r border-border transition-all duration-300 ease-in-out select-none",
         isCollapsed ? "w-[72px]" : "w-64",
       )}
     >
@@ -344,8 +366,12 @@ export default function Sidebar() {
           )}
         >
           <div className="flex items-center gap-3 overflow-hidden">
-            <DarkIcon className="w-5 h-5 shrink-0 text-icon-secondary" />
-            {!isCollapsed && <span className="truncate">Dark mode</span>}
+            {isDarkMode ? (
+              <DarkIcon className="w-5 h-5 shrink-0 text-icon-secondary" />
+            ) : (
+              <LightIcon className="w-5 h-5 shrink-0 text-icon-secondary" />
+            )}
+            {!isCollapsed && <span className="truncate">{isDarkMode ? "Dark mode" : "Light mode"}</span>}
           </div>
           {!isCollapsed && (
             <button

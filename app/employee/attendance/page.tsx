@@ -1,15 +1,50 @@
 "use client";
 
 import React, { useState } from "react";
-import { Clock, Calendar as CalendarIcon, FileSpreadsheet, ChevronDown } from "lucide-react";
+import {
+  Clock,
+  Calendar as CalendarIcon,
+  FileSpreadsheet,
+  ChevronDown,
+} from "lucide-react";
 import { cn } from "@/utils/cn";
 
 const initialMyLogs = [
-  { date: "17 Jul 2026", checkIn: "08:52 AM", checkOut: "04:58 PM", hours: "8.1 hrs", status: "On Time" },
-  { date: "16 Jul 2026", checkIn: "08:58 AM", checkOut: "05:02 PM", hours: "8.0 hrs", status: "On Time" },
-  { date: "15 Jul 2026", checkIn: "09:00 AM", checkOut: "05:00 PM", hours: "8.0 hrs", status: "On Time" },
-  { date: "14 Jul 2026", checkIn: "09:25 AM", checkOut: "05:15 PM", hours: "7.8 hrs", status: "Late" },
-  { date: "13 Jul 2026", checkIn: "08:55 AM", checkOut: "05:05 PM", hours: "8.1 hrs", status: "On Time" },
+  {
+    date: "17 Jul 2026",
+    checkIn: "08:52 AM",
+    checkOut: "04:58 PM",
+    hours: "8.1 hrs",
+    status: "On Time",
+  },
+  {
+    date: "16 Jul 2026",
+    checkIn: "08:58 AM",
+    checkOut: "05:02 PM",
+    hours: "8.0 hrs",
+    status: "On Time",
+  },
+  {
+    date: "15 Jul 2026",
+    checkIn: "09:00 AM",
+    checkOut: "05:00 PM",
+    hours: "8.0 hrs",
+    status: "On Time",
+  },
+  {
+    date: "14 Jul 2026",
+    checkIn: "09:25 AM",
+    checkOut: "05:15 PM",
+    hours: "7.8 hrs",
+    status: "Late",
+  },
+  {
+    date: "13 Jul 2026",
+    checkIn: "08:55 AM",
+    checkOut: "05:05 PM",
+    hours: "8.1 hrs",
+    status: "On Time",
+  },
 ];
 
 export default function EmployeeAttendancePage() {
@@ -31,7 +66,9 @@ export default function EmployeeAttendancePage() {
       <div className="flex justify-between items-start">
         <div className="flex flex-col text-left">
           <h1 className="text-h1 font-medium">My Attendance Logs</h1>
-          <p className="text-body-lg text-zinc-500 font-medium">Review your historical shift logs, work hours, and arrival stats.</p>
+          <p className="text-body-lg text-zinc-500 font-medium">
+            Review your historical shift logs, work hours, and arrival stats.
+          </p>
         </div>
         <button className="cursor-pointer flex items-center gap-2 px-3.5 py-2 border border-border rounded-lg bg-surface hover:bg-surface-hover text-sm font-semibold text-zinc-700 shadow-2xs active:scale-98 transition-all shrink-0">
           <FileSpreadsheet className="size-4 text-zinc-400" />
@@ -46,16 +83,25 @@ export default function EmployeeAttendancePage() {
           { label: "Average Arrival Time", value: "09:02 AM" },
           { label: "On-Time Arrival Rate", value: "80%" },
         ].map((stat, idx) => (
-          <div key={idx} className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between">
-            <span className="text-sm font-medium text-zinc-500">{stat.label}</span>
-            <span className="text-2xl font-bold text-zinc-950 mt-2">{stat.value}</span>
+          <div
+            key={idx}
+            className="border border-border rounded-xl p-5 bg-surface flex flex-col justify-between"
+          >
+            <span className="text-sm font-medium text-zinc-500">
+              {stat.label}
+            </span>
+            <span className="text-2xl font-bold text-zinc-950 mt-2">
+              {stat.value}
+            </span>
           </div>
         ))}
       </div>
 
       {/* Logs Table */}
       <div className="flex flex-col gap-4">
-        <h2 className="text-base font-bold text-zinc-950 text-left">Shift Attendance History</h2>
+        <h2 className="text-base font-bold text-zinc-950 text-left">
+          Shift Attendance History
+        </h2>
         <div className="border border-border rounded-xl bg-surface overflow-hidden">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
@@ -70,12 +116,19 @@ export default function EmployeeAttendancePage() {
             <tbody className="divide-y divide-border text-zinc-700 font-semibold">
               {logs.map((log, idx) => (
                 <tr key={idx} className="hover:bg-zinc-50/30 transition-colors">
-                  <td className="py-3.5 px-6 font-bold text-zinc-950">{log.date}</td>
+                  <td className="py-3.5 px-6 font-bold text-zinc-950">
+                    {log.date}
+                  </td>
                   <td className="py-3.5 px-6">{log.checkIn}</td>
                   <td className="py-3.5 px-6 text-zinc-450">{log.checkOut}</td>
                   <td className="py-3.5 px-6 text-zinc-500">{log.hours}</td>
                   <td className="py-3.5 px-6">
-                    <span className={cn("whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold", getStatusBadge(log.status))}>
+                    <span
+                      className={cn(
+                        "whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold",
+                        getStatusBadge(log.status),
+                      )}
+                    >
                       {log.status}
                     </span>
                   </td>

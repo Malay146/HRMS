@@ -1,27 +1,27 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { 
-  Search, 
-  ChevronDown, 
-  Download, 
-  Plus, 
-  MoreHorizontal, 
-  Calendar as CalendarIcon, 
-  Clock, 
-  TrendingUp, 
-  Activity as ActivityIcon, 
+import {
+  Search,
+  ChevronDown,
+  Download,
+  Plus,
+  MoreHorizontal,
+  Calendar as CalendarIcon,
+  Clock,
+  TrendingUp,
+  Activity as ActivityIcon,
   UserMinus,
-  FilterX
+  FilterX,
 } from "lucide-react";
-import { 
-  ResponsiveContainer, 
-  BarChart, 
-  Bar, 
-  XAxis, 
-  YAxis, 
-  CartesianGrid, 
-  Tooltip 
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
 } from "recharts";
 import { cn } from "@/utils/cn";
 import { color } from "motion";
@@ -145,7 +145,8 @@ const ChartTooltip = ({ active, payload, label }: any) => {
       <div className="bg-surface border border-border px-3 py-1.5 rounded-lg shadow-md text-xs font-semibold">
         <p className="text-zinc-900 font-bold">{label}</p>
         <p className="text-zinc-600 mt-0.5">
-          Present: <span className="text-zinc-950 font-bold">{payload[0].value}</span>
+          Present:{" "}
+          <span className="text-zinc-950 font-bold">{payload[0].value}</span>
         </p>
       </div>
     );
@@ -159,16 +160,19 @@ export default function AttendancePage() {
   const [selectedDept, setSelectedDept] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
   const [selectedDate, setSelectedDate] = useState("2026-07-19");
-  
+
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-  
+
   const dropdownRef = useRef<HTMLTableCellElement>(null);
 
   useEffect(() => {
     setMounted(true);
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setActiveMenuId(null);
       }
     }
@@ -178,13 +182,15 @@ export default function AttendancePage() {
 
   // Filter Logic
   const filteredLogs = initialAttendanceLogs.filter((log) => {
-    const matchesSearch = 
+    const matchesSearch =
       log.name.toLowerCase().includes(search.toLowerCase()) ||
       log.email.toLowerCase().includes(search.toLowerCase()) ||
       log.id.toLowerCase().includes(search.toLowerCase());
-    
-    const matchesDept = selectedDept === "All" || log.department === selectedDept;
-    const matchesStatus = selectedStatus === "All" || log.status === selectedStatus;
+
+    const matchesDept =
+      selectedDept === "All" || log.department === selectedDept;
+    const matchesStatus =
+      selectedStatus === "All" || log.status === selectedStatus;
 
     return matchesSearch && matchesDept && matchesStatus;
   });
@@ -199,8 +205,8 @@ export default function AttendancePage() {
   };
 
   const handleSelectRow = (id: string) => {
-    setSelectedIds((prev) => 
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -228,7 +234,14 @@ export default function AttendancePage() {
     }
   };
 
-  const departments = ["All", "Engineering", "HR", "Sales", "Marketing", "Finance"];
+  const departments = [
+    "All",
+    "Engineering",
+    "HR",
+    "Sales",
+    "Marketing",
+    "Finance",
+  ];
   const statuses = ["All", "On Time", "Late", "Absent", "Half Day"];
 
   return (
@@ -314,7 +327,12 @@ export default function AttendancePage() {
                 >
                   <Icon className="size-[30px]" />
                 </div>
-                <span className={cn("text-2xl font-bold text-zinc-950 leading-none", stat.color)}>
+                <span
+                  className={cn(
+                    "text-2xl font-bold text-zinc-950 leading-none",
+                    stat.color,
+                  )}
+                >
                   {stat.value}
                 </span>
               </div>
@@ -328,34 +346,83 @@ export default function AttendancePage() {
 
       {/* Main Grid: Left (Chart/Logs), Right (Widgets) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
         {/* Left Column (Chart & Table) */}
         <div className="lg:col-span-8 flex flex-col gap-6">
-          
           {/* Weekly Chart Card */}
           <div className="border border-border rounded-xl p-5 bg-surface flex flex-col">
-            <h2 className="text-base font-bold text-zinc-950 mb-4">Weekly Attendance Trend</h2>
+            <h2 className="text-base font-bold text-zinc-950 mb-4">
+              Weekly Attendance Trend
+            </h2>
             <div className="h-[200px] w-full flex items-center justify-center">
               {!mounted ? (
                 <div className="h-[200px] w-full bg-zinc-50 rounded-xl animate-pulse" />
               ) : (
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={weeklyAttendanceData} margin={{ top: 10, right: 0, left: -25, bottom: 0 }}>
+                  <BarChart
+                    data={weeklyAttendanceData}
+                    margin={{ top: 10, right: 0, left: -25, bottom: 0 }}
+                  >
                     <defs>
-                      <linearGradient id="attendanceGrad" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient
+                        id="attendanceGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
                         <stop offset="0%" stopColor="#E4E4E7" />
                         <stop offset="100%" stopColor="#18181B" />
                       </linearGradient>
-                      <linearGradient id="barStrokeGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#18181B" stopOpacity={0.4} />
-                        <stop offset="100%" stopColor="#18181B" stopOpacity={0} />
+                      <linearGradient
+                        id="barStrokeGrad"
+                        x1="0"
+                        y1="0"
+                        x2="0"
+                        y2="1"
+                      >
+                        <stop
+                          offset="0%"
+                          stopColor="#18181B"
+                          stopOpacity={0.4}
+                        />
+                        <stop
+                          offset="100%"
+                          stopColor="#18181B"
+                          stopOpacity={0}
+                        />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--divider)" />
-                    <XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fill: "var(--text-secondary)", fontSize: 11 }} />
-                    <YAxis tickLine={false} axisLine={false} tick={{ fill: "var(--text-disabled)", fontSize: 11 }} domain={[0, 300]} ticks={[0, 100, 200, 300]} />
-                    <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(0, 0, 0, 0.03)", radius: 6 }} wrapperStyle={{ zIndex: 50 }} />
-                    <Bar dataKey="attendance" fill="url(#attendanceGrad)" stroke="url(#barStrokeGrad)" strokeWidth={1} radius={[6, 6, 0, 0]} maxBarSize={50} />
+                    <CartesianGrid
+                      vertical={false}
+                      strokeDasharray="3 3"
+                      stroke="var(--divider)"
+                    />
+                    <XAxis
+                      dataKey="day"
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
+                    />
+                    <YAxis
+                      tickLine={false}
+                      axisLine={false}
+                      tick={{ fill: "var(--text-disabled)", fontSize: 11 }}
+                      domain={[0, 300]}
+                      ticks={[0, 100, 200, 300]}
+                    />
+                    <Tooltip
+                      content={<ChartTooltip />}
+                      cursor={{ fill: "rgba(0, 0, 0, 0.03)", radius: 6 }}
+                      wrapperStyle={{ zIndex: 50 }}
+                    />
+                    <Bar
+                      dataKey="attendance"
+                      fill="url(#attendanceGrad)"
+                      stroke="url(#barStrokeGrad)"
+                      strokeWidth={1}
+                      radius={[6, 6, 0, 0]}
+                      maxBarSize={50}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               )}
@@ -422,8 +489,11 @@ export default function AttendancePage() {
                     className="w-full h-10 px-3 border border-border rounded-lg text-sm text-zinc-700 bg-surface focus:outline-none focus:border-border-strong cursor-pointer"
                   />
                 </div>
-                {(search || selectedDept !== "All" || selectedStatus !== "All" || selectedDate !== "2026-07-19") && (
-                  <button 
+                {(search ||
+                  selectedDept !== "All" ||
+                  selectedStatus !== "All" ||
+                  selectedDate !== "2026-07-19") && (
+                  <button
                     onClick={handleClearFilters}
                     className="cursor-pointer h-10 px-3 border border-dashed border-zinc-200 text-zinc-500 hover:text-zinc-800 hover:border-zinc-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all bg-zinc-50/50"
                   >
@@ -443,7 +513,10 @@ export default function AttendancePage() {
                       <th className="py-3.5 px-4 w-12 text-center">
                         <input
                           type="checkbox"
-                          checked={filteredLogs.length > 0 && selectedIds.length === filteredLogs.length}
+                          checked={
+                            filteredLogs.length > 0 &&
+                            selectedIds.length === filteredLogs.length
+                          }
                           onChange={handleSelectAll}
                           className="size-4 border-zinc-300 rounded text-zinc-950 focus:ring-zinc-950/20 cursor-pointer"
                         />
@@ -452,7 +525,9 @@ export default function AttendancePage() {
                       <th className="py-3.5 px-6 font-semibold">Department</th>
                       <th className="py-3.5 px-6 font-semibold">Check In</th>
                       <th className="py-3.5 px-6 font-semibold">Check Out</th>
-                      <th className="py-3.5 px-6 font-semibold">Working Hours</th>
+                      <th className="py-3.5 px-6 font-semibold">
+                        Working Hours
+                      </th>
                       <th className="py-3.5 px-6 font-semibold">Status</th>
                       <th className="py-3.5 px-6 font-semibold w-16"></th>
                     </tr>
@@ -460,13 +535,19 @@ export default function AttendancePage() {
                   <tbody className="divide-y divide-border text-zinc-700 font-medium">
                     {filteredLogs.length === 0 ? (
                       <tr>
-                        <td colSpan={8} className="py-10 text-center text-zinc-400">
+                        <td
+                          colSpan={8}
+                          className="py-10 text-center text-zinc-400"
+                        >
                           No logs found matching filters.
                         </td>
                       </tr>
                     ) : (
                       filteredLogs.map((log) => (
-                        <tr key={log.id} className="hover:bg-zinc-50/40 transition-colors">
+                        <tr
+                          key={log.id}
+                          className="hover:bg-zinc-50/40 transition-colors"
+                        >
                           <td className="py-3.5 px-4 text-center">
                             <input
                               type="checkbox"
@@ -481,23 +562,45 @@ export default function AttendancePage() {
                                 {log.avatar}
                               </div>
                               <div className="flex flex-col min-w-0">
-                                <span className="font-semibold text-zinc-950 leading-tight truncate">{log.name}</span>
-                                <span className="text-[10px] text-zinc-400 truncate mt-0.5">{log.email}</span>
+                                <span className="font-semibold text-zinc-950 leading-tight truncate">
+                                  {log.name}
+                                </span>
+                                <span className="text-[10px] text-zinc-400 truncate mt-0.5">
+                                  {log.email}
+                                </span>
                               </div>
                             </div>
                           </td>
-                          <td className="py-3.5 px-6 text-zinc-500">{log.department}</td>
+                          <td className="py-3.5 px-6 text-zinc-500">
+                            {log.department}
+                          </td>
                           <td className="py-3.5 px-6">{log.checkIn}</td>
-                          <td className="py-3.5 px-6 text-zinc-400">{log.checkOut}</td>
-                          <td className="py-3.5 px-6 text-zinc-500">{log.workingHours}</td>
+                          <td className="py-3.5 px-6 text-zinc-400">
+                            {log.checkOut}
+                          </td>
+                          <td className="py-3.5 px-6 text-zinc-500">
+                            {log.workingHours}
+                          </td>
                           <td className="py-3.5 px-6">
-                            <span className={cn("whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold", getStatusBadgeClass(log.status))}>
+                            <span
+                              className={cn(
+                                "whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold",
+                                getStatusBadgeClass(log.status),
+                              )}
+                            >
                               {log.status}
                             </span>
                           </td>
-                          <td className="py-3.5 px-6 text-right relative" ref={activeMenuId === log.id ? dropdownRef : null}>
-                            <button 
-                              onClick={() => setActiveMenuId(activeMenuId === log.id ? null : log.id)}
+                          <td
+                            className="py-3.5 px-6 text-right relative"
+                            ref={activeMenuId === log.id ? dropdownRef : null}
+                          >
+                            <button
+                              onClick={() =>
+                                setActiveMenuId(
+                                  activeMenuId === log.id ? null : log.id,
+                                )
+                              }
                               className="cursor-pointer p-1.5 rounded-lg border border-transparent hover:border-zinc-200 hover:bg-zinc-100 text-zinc-400 hover:text-zinc-900 transition-colors"
                             >
                               <MoreHorizontal className="size-4" />
@@ -530,7 +633,6 @@ export default function AttendancePage() {
 
         {/* Right Column (Sidebar Widgets) */}
         <div className="lg:col-span-4 flex flex-col gap-6">
-          
           {/* Mini Calendar */}
           <div className="border border-border rounded-xl p-5 bg-surface flex flex-col gap-4">
             <h3 className="text-sm font-bold text-zinc-950 flex items-center gap-2">
@@ -539,19 +641,21 @@ export default function AttendancePage() {
             </h3>
             <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-medium">
               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-                <span key={day} className="text-zinc-400 py-1 font-semibold">{day}</span>
+                <span key={day} className="text-zinc-400 py-1 font-semibold">
+                  {day}
+                </span>
               ))}
               {Array.from({ length: 31 }, (_, i) => {
                 const day = i + 1;
                 const isToday = day === 19;
                 return (
-                  <span 
-                    key={day} 
+                  <span
+                    key={day}
                     className={cn(
                       "py-1.5 rounded-lg flex items-center justify-center font-bold transition-all",
-                      isToday 
-                        ? "bg-zinc-950 text-white shadow-sm" 
-                        : "text-zinc-700 hover:bg-zinc-50"
+                      isToday
+                        ? "bg-zinc-950 text-white shadow-sm"
+                        : "text-zinc-700 hover:bg-zinc-50",
                     )}
                   >
                     {day}
@@ -569,10 +673,17 @@ export default function AttendancePage() {
             </h3>
             <div className="flex flex-col divide-y divide-border">
               {lateArrivals.map((late, idx) => (
-                <div key={idx} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
+                <div
+                  key={idx}
+                  className="flex items-center justify-between py-3 first:pt-0 last:pb-0"
+                >
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs font-bold text-zinc-900 leading-tight truncate">{late.name}</span>
-                    <span className="text-[10px] text-zinc-400 truncate mt-0.5">{late.role}</span>
+                    <span className="text-xs font-bold text-zinc-900 leading-tight truncate">
+                      {late.name}
+                    </span>
+                    <span className="text-[10px] text-zinc-400 truncate mt-0.5">
+                      {late.role}
+                    </span>
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/50">
                     {late.time}
@@ -594,7 +705,10 @@ export default function AttendancePage() {
                 <span className="text-zinc-900 font-bold">7.8 hrs / day</span>
               </div>
               <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
-                <div className="h-full bg-zinc-950 rounded-full" style={{ width: "97.5%" }} />
+                <div
+                  className="h-full bg-zinc-950 rounded-full"
+                  style={{ width: "97.5%" }}
+                />
               </div>
               <div className="flex justify-between items-center text-[10px] font-semibold text-zinc-400 mt-1 uppercase">
                 <span>Target: 8.0 hrs</span>
@@ -615,17 +729,20 @@ export default function AttendancePage() {
                   <div className="size-2 bg-zinc-300 rounded-full mt-1.5 shrink-0" />
                   <div className="flex flex-col min-w-0">
                     <p className="text-zinc-800 leading-tight">
-                      <span className="font-bold text-zinc-905">{activity.name}</span> {activity.action}
+                      <span className="font-bold text-zinc-905">
+                        {activity.name}
+                      </span>{" "}
+                      {activity.action}
                     </p>
-                    <span className="text-[10px] text-zinc-400 font-semibold mt-0.5">{activity.time}</span>
+                    <span className="text-[10px] text-zinc-400 font-semibold mt-0.5">
+                      {activity.time}
+                    </span>
                   </div>
                 </div>
               ))}
             </div>
           </div>
-
         </div>
-
       </div>
     </div>
   );

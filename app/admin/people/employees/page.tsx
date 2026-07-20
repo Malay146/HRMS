@@ -2,15 +2,15 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { 
-  Search, 
-  ChevronDown, 
-  Plus, 
-  Upload, 
-  MoreHorizontal, 
-  ChevronLeft, 
+import {
+  Search,
+  ChevronDown,
+  Plus,
+  Upload,
+  MoreHorizontal,
+  ChevronLeft,
   ChevronRight,
-  FilterX
+  FilterX,
 } from "lucide-react";
 import { cn } from "@/utils/cn";
 import TotalEmployeeIcon from "@/components/icons/total-employee";
@@ -139,16 +139,19 @@ export default function EmployeesPage() {
   const [selectedRole, setSelectedRole] = useState("All");
   const [selectedType, setSelectedType] = useState("All");
   const [selectedStatus, setSelectedStatus] = useState("All");
-  
+
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
-  
+
   const dropdownRef = useRef<HTMLTableCellElement>(null);
 
   // Close actions dropdown on clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(event.target as Node)
+      ) {
         setActiveMenuId(null);
       }
     }
@@ -158,17 +161,26 @@ export default function EmployeesPage() {
 
   // Filter Logic
   const filteredEmployees = employees.filter((emp) => {
-    const matchesSearch = 
+    const matchesSearch =
       emp.name.toLowerCase().includes(search.toLowerCase()) ||
       emp.id.toLowerCase().includes(search.toLowerCase()) ||
       emp.email.toLowerCase().includes(search.toLowerCase());
-    
-    const matchesDept = selectedDept === "All" || emp.department === selectedDept;
-    const matchesRole = selectedRole === "All" || emp.designation === selectedRole;
-    const matchesType = selectedType === "All" || emp.type === selectedType;
-    const matchesStatus = selectedStatus === "All" || emp.status === selectedStatus;
 
-    return matchesSearch && matchesDept && matchesRole && matchesType && matchesStatus;
+    const matchesDept =
+      selectedDept === "All" || emp.department === selectedDept;
+    const matchesRole =
+      selectedRole === "All" || emp.designation === selectedRole;
+    const matchesType = selectedType === "All" || emp.type === selectedType;
+    const matchesStatus =
+      selectedStatus === "All" || emp.status === selectedStatus;
+
+    return (
+      matchesSearch &&
+      matchesDept &&
+      matchesRole &&
+      matchesType &&
+      matchesStatus
+    );
   });
 
   // Checkbox Handlers
@@ -181,8 +193,8 @@ export default function EmployeesPage() {
   };
 
   const handleSelectRow = (id: string) => {
-    setSelectedIds((prev) => 
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
   };
 
@@ -210,7 +222,14 @@ export default function EmployeesPage() {
   };
 
   // Departments & Roles Lists
-  const departments = ["All", "Engineering", "HR", "Sales", "Marketing", "Finance"];
+  const departments = [
+    "All",
+    "Engineering",
+    "HR",
+    "Sales",
+    "Marketing",
+    "Finance",
+  ];
   const roles = [
     "All",
     "Frontend Engineer",
@@ -221,7 +240,7 @@ export default function EmployeesPage() {
     "Financial Analyst",
     "SEO Lead",
     "QA Engineer",
-    "R&D Specialist"
+    "R&D Specialist",
   ];
   const types = ["All", "Full-time", "Part-time", "Contractor", "Intern"];
   const statuses = ["All", "Active", "On Leave", "Inactive"];
@@ -408,8 +427,12 @@ export default function EmployeesPage() {
               <ChevronDown className="absolute right-3 top-3 size-4 text-zinc-400 pointer-events-none" />
             </div>
 
-            {(search || selectedDept !== "All" || selectedRole !== "All" || selectedType !== "All" || selectedStatus !== "All") && (
-              <button 
+            {(search ||
+              selectedDept !== "All" ||
+              selectedRole !== "All" ||
+              selectedType !== "All" ||
+              selectedStatus !== "All") && (
+              <button
                 onClick={handleClearFilters}
                 className="cursor-pointer h-10 px-3 border border-dashed border-zinc-200 text-zinc-500 hover:text-zinc-800 hover:border-zinc-300 rounded-lg text-xs font-semibold flex items-center gap-1.5 shrink-0 transition-all bg-zinc-50/50"
               >
@@ -430,7 +453,10 @@ export default function EmployeesPage() {
                 <th className="py-4 px-4 w-12 text-center">
                   <input
                     type="checkbox"
-                    checked={filteredEmployees.length > 0 && selectedIds.length === filteredEmployees.length}
+                    checked={
+                      filteredEmployees.length > 0 &&
+                      selectedIds.length === filteredEmployees.length
+                    }
                     onChange={handleSelectAll}
                     className="size-4 border-zinc-300 rounded text-zinc-950 focus:ring-zinc-950/20 cursor-pointer"
                   />
@@ -448,14 +474,17 @@ export default function EmployeesPage() {
             <tbody className="divide-y divide-border">
               {filteredEmployees.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-sm font-medium text-zinc-400">
+                  <td
+                    colSpan={9}
+                    className="py-12 text-center text-sm font-medium text-zinc-400"
+                  >
                     No employees found matching selected filters.
                   </td>
                 </tr>
               ) : (
                 filteredEmployees.map((emp) => (
-                  <tr 
-                    key={emp.id} 
+                  <tr
+                    key={emp.id}
                     className="hover:bg-zinc-50/40 text-sm text-zinc-700 transition-colors"
                   >
                     <td className="py-4 px-4 text-center">
@@ -468,12 +497,15 @@ export default function EmployeesPage() {
                     </td>
                     <td className="py-4 px-6">
                       <div className="flex items-center gap-3">
-                        <Link href={`/people/employees/${emp.id}`} className="cursor-pointer size-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-xs text-zinc-800 border border-zinc-200 shrink-0">
+                        <Link
+                          href={`/people/employees/${emp.id}`}
+                          className="cursor-pointer size-10 rounded-full bg-zinc-100 flex items-center justify-center font-bold text-xs text-zinc-800 border border-zinc-200 shrink-0"
+                        >
                           {emp.avatar}
                         </Link>
                         <div className="flex flex-col min-w-0">
-                          <Link 
-                            href={`/people/employees/${emp.id}`} 
+                          <Link
+                            href={`/people/employees/${emp.id}`}
                             className="cursor-pointer font-semibold text-zinc-950 hover:underline leading-tight truncate text-left"
                           >
                             {emp.name}
@@ -484,21 +516,39 @@ export default function EmployeesPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-6 font-medium text-zinc-500">{emp.id}</td>
+                    <td className="py-4 px-6 font-medium text-zinc-500">
+                      {emp.id}
+                    </td>
                     <td className="py-4 px-6 font-medium">{emp.department}</td>
-                    <td className="py-4 px-6 font-medium text-zinc-500">{emp.designation}</td>
-                    <td className="py-4 px-6 text-zinc-500 font-medium">{emp.type}</td>
-                    <td className="py-4 px-6 text-zinc-400 font-medium">{emp.joinDate}</td>
+                    <td className="py-4 px-6 font-medium text-zinc-500">
+                      {emp.designation}
+                    </td>
+                    <td className="py-4 px-6 text-zinc-500 font-medium">
+                      {emp.type}
+                    </td>
+                    <td className="py-4 px-6 text-zinc-400 font-medium">
+                      {emp.joinDate}
+                    </td>
                     <td className="py-4 px-6">
-                      <span className={cn("whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-semibold", getStatusBadgeClass(emp.status))}>
+                      <span
+                        className={cn(
+                          "whitespace-nowrap inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-semibold",
+                          getStatusBadgeClass(emp.status),
+                        )}
+                      >
                         {emp.status}
                       </span>
                     </td>
-                    <td className="py-4 px-6 text-right relative" ref={activeMenuId === emp.id ? dropdownRef : null}>
-                      <button 
+                    <td
+                      className="py-4 px-6 text-right relative"
+                      ref={activeMenuId === emp.id ? dropdownRef : null}
+                    >
+                      <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          setActiveMenuId(activeMenuId === emp.id ? null : emp.id);
+                          setActiveMenuId(
+                            activeMenuId === emp.id ? null : emp.id,
+                          );
                         }}
                         className="cursor-pointer p-1.5 rounded-md hover:bg-zinc-100 border border-transparent hover:border-zinc-200 text-zinc-500 hover:text-zinc-900 active:scale-95 transition-all focus:outline-none"
                       >
@@ -508,7 +558,7 @@ export default function EmployeesPage() {
                       {/* Dropdown Menu */}
                       {activeMenuId === emp.id && (
                         <div className="absolute right-6 top-12 w-48 bg-surface border border-border rounded-lg shadow-lg py-1.5 z-40 animate-in fade-in slide-in-from-top-2 duration-100 text-left">
-                          <Link 
+                          <Link
                             href={`/people/employees/${emp.id}`}
                             className="flex px-4 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950"
                           >
@@ -547,16 +597,30 @@ export default function EmployeesPage() {
         {filteredEmployees.length > 0 && (
           <div className="px-6 py-4 flex items-center justify-between border-t border-border bg-zinc-50/40 text-sm">
             <span className="text-zinc-500 font-medium">
-              Showing <span className="text-zinc-900 font-semibold">{filteredEmployees.length}</span> of <span className="text-zinc-900 font-semibold">{filteredEmployees.length}</span> employees
+              Showing{" "}
+              <span className="text-zinc-900 font-semibold">
+                {filteredEmployees.length}
+              </span>{" "}
+              of{" "}
+              <span className="text-zinc-900 font-semibold">
+                {filteredEmployees.length}
+              </span>{" "}
+              employees
             </span>
             <div className="flex items-center gap-1.5">
-              <button className="p-1.5 border border-border rounded-lg bg-surface text-zinc-400 hover:text-zinc-700 disabled:opacity-40 transition-colors" disabled>
+              <button
+                className="p-1.5 border border-border rounded-lg bg-surface text-zinc-400 hover:text-zinc-700 disabled:opacity-40 transition-colors"
+                disabled
+              >
                 <ChevronLeft className="size-4" />
               </button>
               <button className="size-8 flex items-center justify-center border border-border rounded-lg bg-zinc-950 text-white text-xs font-bold shadow-sm transition-colors">
                 1
               </button>
-              <button className="p-1.5 border border-border rounded-lg bg-surface text-zinc-400 hover:text-zinc-700 disabled:opacity-40 transition-colors" disabled>
+              <button
+                className="p-1.5 border border-border rounded-lg bg-surface text-zinc-400 hover:text-zinc-700 disabled:opacity-40 transition-colors"
+                disabled
+              >
                 <ChevronRight className="size-4" />
               </button>
             </div>

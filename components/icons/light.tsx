@@ -1,13 +1,14 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const Light = ({ className }: { className: string }) => {
+const LightIcon = ({ className }: { className: string }) => {
   return (
     <svg
       width="24px"
       height="24px"
       viewBox="0 0 24 24"
       xmlns="http://www.w3.org/2000/svg"
+      className={cn(className)}
     >
       <g fill="none" className="nc-icon-wrapper">
         <path
@@ -130,4 +131,4 @@ const Light = ({ className }: { className: string }) => {
   );
 };
 
-export default Light;
+export default LightIcon;

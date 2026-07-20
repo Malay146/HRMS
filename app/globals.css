@@ -214,69 +214,313 @@ body {
 }
 
 .dark {
-
-  --background: oklch(0.145 0 0);
-
-  --foreground: oklch(0.985 0 0);
-
-  --card: oklch(0.205 0 0);
-
-  --card-foreground: oklch(0.985 0 0);
-
-  --popover: oklch(0.205 0 0);
-
-  --popover-foreground: oklch(0.985 0 0);
-
-  --primary: oklch(0.922 0 0);
-
-  --primary-foreground: oklch(0.205 0 0);
-
-  --secondary: oklch(0.269 0 0);
-
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-
-  --muted-foreground: oklch(0.708 0 0);
-
-  --accent: oklch(0.269 0 0);
-
-  --accent-foreground: oklch(0.985 0 0);
-
-  --destructive: oklch(0.704 0.191 22.216);
-
-  --border: oklch(1 0 0 / 10%);
-
-  --input: oklch(1 0 0 / 15%);
-
-  --ring: oklch(0.556 0 0);
+  --background: oklch(0.129 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.141 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.141 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.129 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.25 0 0);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.4 0.16 22);
+  --border: oklch(0.28 0 0);
+  --input: oklch(0.28 0 0);
+  --ring: oklch(0.65 0 0);
 
   --chart-1: oklch(0.87 0 0);
-
   --chart-2: oklch(0.556 0 0);
-
   --chart-3: oklch(0.439 0 0);
-
   --chart-4: oklch(0.371 0 0);
-
   --chart-5: oklch(0.269 0 0);
 
-  --sidebar: oklch(0.205 0 0);
-
-  --sidebar-foreground: oklch(0.985 0 0);
-
+  --sidebar: oklch(0.141 0 0);
+  --sidebar-foreground: oklch(0.98 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
-
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-
-  --sidebar-accent: oklch(0.269 0 0);
-
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-
-  --sidebar-border: oklch(1 0 0 / 10%);
-
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.28 0 0);
   --sidebar-ring: oklch(0.556 0 0);
+
+  /* Custom design system tokens overrides for dark mode */
+  --surface: #141416;                     /* Darker section container background */
+  --surface-secondary: #1E1E20;           /* Lighter elevated card background */
+  --surface-hover: #2C2C2E;
+
+  --text-primary: #FAFAFA;
+  --text-secondary: #D4D4D8;
+  --text-tertiary: #A1A1AA;
+  --text-disabled: #52525B;
+  --text-inverse: #141416;
+
+  --border: #242426;                      /* Darker borders for outer containers */
+  --border-strong: #3F3F46;
+  --divider: #202022;
+
+  --icon-primary: #FAFAFA;
+  --icon-secondary: #D4D4D8;
+  --icon-disabled: #52525B;
+
+  --primary-hover: #FAFAFA;
+  --primary-active: #E4E4E7;
+  --primary-soft: #202022;
+
+  --success: #4ADE80;
+  --success-soft: rgba(22, 163, 74, 0.15);
+
+  --warning: #FBBF24;
+  --warning-soft: rgba(217, 119, 6, 0.15);
+
+  --error: #F87171;
+  --error-soft: rgba(220, 38, 38, 0.15);
+
+  --info: #38BDF8;
+  --info-soft: rgba(2, 132, 199, 0.15);
 }
+
+/* Custom local overrides to force Tailwind utility colors to adapt semantically in dark mode */
+.dark .bg-zinc-900 {
+  background-color: #FAFAFA !important;
+  color: #141416 !important;
+}
+.dark .bg-zinc-900 * {
+  fill: #141416 !important;
+}
+.dark .hover\:bg-zinc-800:hover {
+  background-color: #E4E4E7 !important;
+}
+.dark .hover\:bg-zinc-800:hover * {
+  fill: #141416 !important;
+}
+.dark .hover\:bg-zinc-50:hover {
+  background-color: var(--surface-hover) !important;
+}
+.dark .bg-zinc-50 {
+  background-color: var(--surface-secondary) !important;
+}
+.dark .bg-zinc-100 {
+  background-color: var(--surface-hover) !important;      /* Lighter gray for visible tracks */
+}
+.dark .bg-zinc-150 {
+  background-color: var(--surface-hover) !important;
+}
+.dark .bg-zinc-200 {
+  background-color: var(--surface-hover) !important;
+}
+.dark .bg-zinc-950 {
+  background-color: #FAFAFA !important;                   /* Light color for primary progress lines */
+  color: #141416 !important;
+}
+.dark .bg-zinc-600 {
+  background-color: #A1A1AA !important;                   /* Visible grey for secondary progress lines */
+}
+.dark .bg-zinc-400 {
+  background-color: #71717A !important;                   /* Visible dark grey for tertiary progress lines */
+}
+.dark .bg-white {
+  background-color: var(--surface-secondary) !important;
+  color: var(--text-primary) !important;
+}
+.dark .text-zinc-400 {
+  color: var(--text-tertiary) !important;
+}
+.dark .text-zinc-500 {
+  color: var(--text-secondary) !important;
+}
+.dark .text-zinc-650,
+.dark .text-zinc-600 {
+  color: var(--text-secondary) !important;
+}
+.dark .text-zinc-700 {
+  color: var(--text-secondary) !important;
+}
+.dark .text-zinc-800 {
+  color: var(--text-primary) !important;
+}
+.dark .text-zinc-900 {
+  color: var(--text-primary) !important;
+}
+.dark .text-zinc-950 {
+  color: var(--text-primary) !important;
+}
+.dark .border-zinc-100 {
+  border-color: var(--divider) !important;
+}
+.dark .border-zinc-200 {
+  border-color: var(--border) !important;
+}
+.dark .border-zinc-200\/80 {
+  border-color: var(--border) !important;
+}
+.dark .border-zinc-300 {
+  border-color: var(--border-strong) !important;
+}
+.dark .border-zinc-950\/80 {
+  border-color: var(--border-strong) !important;
+}
+.dark .hover\:bg-zinc-50\/50:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+.dark .hover\:bg-zinc-50\/40:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+.dark .bg-zinc-50\/80 {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+.dark .bg-zinc-50\/50 {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+.dark .bg-zinc-50\/20 {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* Wildcard subtle hovers for all table rows in dark mode */
+.dark tr[class*="hover:bg-zinc-"]:hover {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Nested element overrides to create visual hierarchy */
+.dark .bg-surface .bg-surface {
+  background-color: #1E1E20 !important;
+  border-color: #3F3F46 !important;
+}
+.dark .bg-surface .border-border {
+  border-color: #2D2D30 !important;
+}
+.dark .bg-surface .bg-surface .border-border {
+  border-color: #3F3F46 !important;
+}
+
+/* Ensure table cells have lighter backgrounds and borders */
+.dark table {
+  background-color: #1E1E20 !important;
+  border-color: #3F3F46 !important;
+}
+.dark th {
+  background-color: #161618 !important;
+  border-color: #2D2D30 !important;
+}
+.dark td {
+  border-color: #2D2D30 !important;
+}
+
+/* SVG Stroke and Fill overrides for dark mode charts */
+.dark svg [stroke="#F4F4F5"] {
+  stroke: var(--border) !important;
+}
+.dark svg [stroke="#E4E4E7"] {
+  stroke: var(--border-strong) !important;
+}
+.dark svg [stroke="#18181B"] {
+  stroke: var(--text-primary) !important;
+}
+.dark svg [stroke="var(--divider)"] {
+  stroke: var(--divider) !important;
+}
+.dark svg [stroke="var(--border)"] {
+  stroke: var(--border) !important;
+}
+
+/* Ensure Recharts grid lines and tooltips adapt to dark mode */
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke: var(--divider) !important;
+}
+.dark .recharts-default-tooltip {
+  background-color: var(--surface-secondary) !important;
+  border-color: var(--border-strong) !important;
+}
+
+
+/* Ensure all hardcoded Tailwind badge and status classes automatically adapt inside dark mode */
+
+/* Success Badges (Emerald) */
+.dark .bg-emerald-50,
+.dark .bg-emerald-100,
+.dark .hover\:bg-emerald-50:hover {
+  background-color: var(--success-soft) !important;
+}
+.dark .text-emerald-700,
+.dark .text-emerald-600 {
+  color: var(--success) !important;
+}
+.dark .border-emerald-200\/50,
+.dark .border-emerald-200,
+.dark .border-emerald-100 {
+  border-color: rgba(74, 222, 128, 0.2) !important;
+}
+
+/* Info Badges (Sky/Blue/Indigo) */
+.dark .bg-sky-50,
+.dark .bg-sky-100,
+.dark .bg-blue-50,
+.dark .bg-indigo-50,
+.dark .hover\:bg-sky-50:hover,
+.dark .hover\:bg-blue-50:hover {
+  background-color: var(--info-soft) !important;
+}
+.dark .text-sky-700,
+.dark .text-sky-600,
+.dark .text-blue-700,
+.dark .text-blue-600,
+.dark .text-indigo-700 {
+  color: var(--info) !important;
+}
+.dark .border-sky-200\/50,
+.dark .border-sky-200,
+.dark .border-blue-200\/50,
+.dark .border-blue-200,
+.dark .border-indigo-200\/50 {
+  border-color: rgba(56, 189, 248, 0.2) !important;
+}
+
+/* Warning Badges (Amber/Yellow) */
+.dark .bg-amber-50,
+.dark .bg-amber-100,
+.dark .bg-yellow-50,
+.dark .hover\:bg-amber-50:hover {
+  background-color: var(--warning-soft) !important;
+}
+.dark .text-amber-700,
+.dark .text-amber-600,
+.dark .text-yellow-700 {
+  color: var(--warning) !important;
+}
+.dark .border-amber-200\/50,
+.dark .border-amber-200,
+.dark .border-yellow-200\/50 {
+  border-color: rgba(251, 191, 36, 0.2) !important;
+}
+
+/* Error/Destructive Badges (Red/Rose) */
+.dark .bg-red-50,
+.dark .bg-red-100,
+.dark .bg-rose-50,
+.dark .bg-rose-100,
+.dark .hover\:bg-red-50:hover,
+.dark .hover\:bg-rose-50:hover {
+  background-color: var(--error-soft) !important;
+}
+.dark .text-red-700,
+.dark .text-red-600,
+.dark .text-rose-700,
+.dark .text-rose-600 {
+  color: var(--error) !important;
+}
+.dark .border-red-200\/50,
+.dark .border-red-200,
+.dark .border-rose-200\/50,
+.dark .border-rose-200 {
+  border-color: rgba(248, 113, 113, 0.2) !important;
+}
+
+
 
 @layer base {
   * {
