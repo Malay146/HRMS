@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const LightIcon = ({ className }: { className: string }) => {
+const LightIcon = ({ className }: { className?: string }) => {
   return (
     <svg
       width="24px"
@@ -22,11 +22,11 @@ const LightIcon = ({ className }: { className: string }) => {
           fill="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_existing_0_49igrncce)"
           data-glass="clone"
           filter="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_filter_d8ycux4s0)"
-          clip-path="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_clipPath_28dxykj4c)"
+          clipPath="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_clipPath_28dxykj4c)"
         ></path>
         <path
-          fill-rule="evenodd"
-          clip-rule="evenodd"
+          fillRule="evenodd"
+          clipRule="evenodd"
           d="M12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4Z"
           fill="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_existing_1_6oholp3iv)"
           data-glass="blur"
@@ -44,10 +44,10 @@ const LightIcon = ({ className }: { className: string }) => {
             y2="24"
             gradientUnits="userSpaceOnUse"
           >
-            <stop stop-color="rgba(87, 87, 87, 1)" data-glass-11="on"></stop>
+            <stop stopColor="rgba(87, 87, 87, 1)" data-glass-11="on"></stop>
             <stop
               offset="1"
-              stop-color="rgba(21, 21, 21, 1)"
+              stopColor="rgba(21, 21, 21, 1)"
               data-glass-12="on"
             ></stop>
           </linearGradient>
@@ -60,12 +60,12 @@ const LightIcon = ({ className }: { className: string }) => {
             gradientUnits="userSpaceOnUse"
           >
             <stop
-              stop-color="rgba(227, 227, 229, 0.6)"
+              stopColor="rgba(227, 227, 229, 0.6)"
               data-glass-21="on"
             ></stop>
             <stop
               offset="1"
-              stop-color="rgba(187, 187, 192, 0.6)"
+              stopColor="rgba(187, 187, 192, 0.6)"
               data-glass-22="on"
             ></stop>
           </linearGradient>
@@ -78,13 +78,13 @@ const LightIcon = ({ className }: { className: string }) => {
             gradientUnits="userSpaceOnUse"
           >
             <stop
-              stop-color="rgba(255, 255, 255, 1)"
+              stopColor="rgba(255, 255, 255, 1)"
               data-glass-light="on"
             ></stop>
             <stop
               offset="1"
-              stop-color="rgba(255, 255, 255, 1)"
-              stop-opacity="0"
+              stopColor="rgba(255, 255, 255, 1)"
+              stopOpacity="0"
               data-glass-light="on"
             ></stop>
           </linearGradient>
@@ -110,8 +110,8 @@ const LightIcon = ({ className }: { className: string }) => {
           </filter>
           <clipPath id="ek6di049gsj-1752671328337-5032557_brightness-increase_clipPath_28dxykj4c">
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4Z"
               fill="url(#ek6di049gsj-1752671328337-5032557_brightness-increase_existing_1_6oholp3iv)"
             ></path>
@@ -119,8 +119,8 @@ const LightIcon = ({ className }: { className: string }) => {
           <mask id="ek6di049gsj-1752671328337-5032557_brightness-increase_mask_65rpgn8v4">
             <rect width="100%" height="100%" fill="#FFF"></rect>
             <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
+              fillRule="evenodd"
+              clipRule="evenodd"
               d="M12 4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4Z"
               fill="#000"
             ></path>
