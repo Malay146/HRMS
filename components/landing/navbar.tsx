@@ -14,7 +14,7 @@ export default function LandingNavbar() {
           href="/"
           className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 rounded-lg p-1"
         >
-            <Logo className="w-5 h-5 text-zinc-950 dark:text-white" />
+            <Logo className="size-6 text-zinc-950 dark:text-white" />
           <div className="flex items-center gap-1.5">
             <span className="text-lg font-bold text-zinc-950 dark:text-white tracking-tight">
               HRMS
@@ -25,13 +25,13 @@ export default function LandingNavbar() {
         {/* Right: Sign In & Sign Up CTAs */}
         <div className="flex items-center gap-3">
           <Link
-            href="/admin"
+            href="/login"
             className="px-4 py-2 text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-all cursor-pointer"
           >
             Sign in
           </Link>
           <Link
-            href="/admin"
+            href="/sign-up"
             className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 rounded-md shadow-sm hover:shadow-md transition-all active:scale-95 cursor-pointer"
           >
             Sign up
